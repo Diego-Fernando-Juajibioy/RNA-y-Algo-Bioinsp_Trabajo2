@@ -153,6 +153,7 @@ def main():
         hp, n_conf, seg_busq = guardado["hp"], guardado["configuraciones"], guardado["segundos"]
     if cfg["final"]["hp"]:
         hp = cfg["final"]["hp"]
+    hp = {**hp, **(cfg.get("ajustes_hp") or {})}
 
     print(f"\nEntrenando la configuración final con varias semillas: {hp}")
     tabla, mejor, seg_sem = semillas(cfg, hp, X, y, sal, demo)

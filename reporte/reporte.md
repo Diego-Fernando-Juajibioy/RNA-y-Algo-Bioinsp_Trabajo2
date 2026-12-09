@@ -419,25 +419,51 @@ monto. El grado aporta poco cuando ya está la tasa de interés, porque dicen ca
 
 ![**Figura 9.** Puntos medios de la scorecard de la red (gradientes integrados) por grupo de cada variable de las hipótesis, en 4 000 créditos de prueba. Naranja resta puntos (más riesgo); azul suma. Fuente: elaboración propia con datos de Lending Club (Kaggle).](reports/figures/fig09_hipotesis_red.png)
 
+**Criterio para declarar una hipótesis.** Lo aplicamos a la red, que es el modelo final, usando
+los puntos de la Figura 9 (gradientes integrados en 4 000 créditos de prueba) y la importancia por
+permutación de la Figura 8. Una hipótesis se declara:
+
+- **Confirmada** si se cumplen las tres condiciones:
+  1. **Dirección:** los puntos van en el sentido que dice la hipótesis. En las variables ordenadas
+     (quintiles, conteos, grados), la correlación de Spearman entre el orden del grupo y sus puntos
+     medios debe tener el signo esperado y |ρ| ≥ 0,7. En las nominales se compara el grupo de riesgo
+     contra el de referencia.
+  2. **Magnitud:** la diferencia entre los grupos extremos es de al menos 5 puntos. Con PDO = 20,
+     5 puntos equivalen a multiplicar las odds de ser bueno por 2^(5/20) ≈ 1,19, es decir, un
+     cambio de al menos 19 % en las odds.
+  3. **Importancia:** la caída del AUC al permutar la variable supera dos desviaciones estándar
+     de sus 5 repeticiones, es decir, no es ruido.
+- **Débil** si se cumplen la dirección y la importancia, pero la diferencia es menor que 5 puntos.
+- **No se confirma** si falla la dirección (no hay un patrón consistente) o la importancia.
+- **Se rechaza** si la dirección es contraria a la hipótesis tanto en el descriptivo como en la red.
+
+Este criterio lo hicimos explícito después de la primera entrega. Al aplicarlo a los mismos
+resultados, H10 pasó de "débil" a "confirmada"; las demás conclusiones no cambiaron.
+
 **Tabla 7.** Hipótesis: lo que mostró el descriptivo (cada variable sola) y lo que hace la red con
-todas las variables (Figura 9).
+todas las variables, con las tres condiciones del criterio.
 
-| # | Hipótesis | Descriptivo | Red neuronal | Conclusión |
-|---|---|---|---|---|
-| H1 | Peor grado y mayor tasa de interés, más riesgo | Grado A: 7 %; G: 47 % | Tasa: de +16 a −9 puntos; segunda más importante | Se confirma |
-| H2 | 60 meses es más riesgoso que 36 | 35 % frente a 18 % | 60 meses resta 12 puntos | Se confirma |
-| H3 | Más DTI, más riesgo | 16 % → 31 % | De +7 a −6 puntos | Se confirma |
-| H4 | Menos ingreso, más riesgo | 27 % → 17 % | De −13 a +10 puntos; la más importante | Se confirma |
-| H5 | Más uso del cupo, más riesgo | 15 % → 27 % | De +8 a −3 puntos | Se confirma |
-| H6 | Más consultas recientes, más riesgo | 20 % → 28 % | De +2 a −3 puntos | Se confirma, débil |
-| H7 | Moras y registros públicos, más riesgo | Débil | Moras: −4 y −8 puntos; registros: casi 0 | Solo para moras |
-| H8 | Arriendo más riesgoso que hipoteca | 24 % frente a 20 % | Arriendo resta 5 puntos | Se confirma |
-| H9 | Negocio propio es el propósito más riesgoso | 32 %, el más alto | Resta 14 puntos, el que más | Se confirma |
-| H10 | Más historia crediticia, menos riesgo | Muy débil | De −1 a +5 puntos | Se confirma, débil |
-| H11 | Más antigüedad laboral, menos riesgo | Plano | Sin patrón | No se confirma |
-| H12 | Ingreso verificado, menos riesgo | Al revés: 25 % frente a 17 % | No verificado suma 2 puntos; importancia ≈ 0 | Se rechaza |
+| # | Hipótesis | Descriptivo (tasa de malos) | Red: puntos entre extremos | Spearman ρ | Caída del AUC (pp, ± desv.) | Conclusión |
+|---|---|---|---|---|---|---|
+| H1 | Peor grado y mayor tasa de interés, más riesgo | Grado A 7 % → G 47 %; tasa 8 % → 38 % | Grado: +2,7 → −6,3 (9,0); tasa: +16,0 → −8,8 (24,8) | −0,89; −1,00 | 0,30 ± 0,03; 2,34 ± 0,11 | Confirmada |
+| H2 | 60 meses es más riesgoso que 36 | 18 % frente a 35 % | 60 meses: −11,7 | — | 0,38 ± 0,06 | Confirmada |
+| H3 | Más DTI, más riesgo | 16 % → 31 % | +7,5 → −6,4 (13,9) | −1,00 | 1,34 ± 0,04 | Confirmada |
+| H4 | Menos ingreso, más riesgo | 27 % → 17 % | −13,5 → +9,6 (23,1) | +1,00 | 2,72 ± 0,10 | Confirmada |
+| H5 | Más uso del cupo, más riesgo | 15 % → 27 % | +7,8 → −2,9 (10,7) | −1,00 | 0,85 ± 0,05 | Confirmada |
+| H6 | Más consultas recientes, más riesgo | 20 % → 28 % | +1,9 → −2,6 (4,5) | −1,00 | 0,14 ± 0,02 | Débil |
+| H7 | Moras pasadas, más riesgo | 21 % → 27 % | 0 → −7,9 (7,9) | −1,00 | 0,37 ± 0,04 | Confirmada |
+| H7 | Registros públicos, más riesgo | 22 % → 26 % | 0 → +0,5 (sentido contrario) | +1,00 | 0,23 ± 0,03 | No se confirma |
+| H8 | Arriendo más riesgoso que hipoteca | 24 % frente a 20 % | Arriendo: −5,4 | — | 0,47 ± 0,03 | Confirmada |
+| H9 | Negocio propio es el propósito más riesgoso | 32 %, el más alto | Resta 13,6, el que más | — | 0,25 ± 0,04 | Confirmada |
+| H10 | Más historia crediticia, menos riesgo | 23 % → 21 % | −1,1 → +4,6 (5,7) | +1,00 | 0,13 ± 0,04 | Confirmada |
+| H11 | Más antigüedad laboral, menos riesgo | Plano (21–23 %) | −2,5 → 0,0, sin patrón | +0,13 | 0,41 ± 0,06 | No se confirma |
+| H12 | Ingreso verificado, menos riesgo | Al revés: 17 % no verificado, 25 % verificado | No verificado: +1,8 frente a verificado | — | −0,01 ± 0,02 | Se rechaza |
 
-*Fuente: elaboración propia con datos de Lending Club (Kaggle).*
+*Fuente: elaboración propia a partir de `reports/tablas/tasa_malos_por_variable.csv`,
+`hipotesis_puntos_red.csv` e `importancia_permutacion.csv`. "pp" son puntos porcentuales de AUC. En
+H2, H8 y H9 la diferencia es contra el grupo de referencia (36 meses, hipoteca y consolidación de
+deudas). En H9, *small_business* tiene solo 45 créditos en la muestra de 4 000, así que el valor es
+menos preciso.*
 
 Dos casos para discutir. En **H12**, sin las demás variables "verificado" parecía más riesgoso; con
 ellas el efecto casi desaparece. Eso apoya la idea de que Lending Club verifica sobre todo a quienes
@@ -619,7 +645,7 @@ moras y años de historia crediticia) y obtiene:
 - "¿Qué pasaría si…?": cómo cambia su puntaje si cambia el monto, el plazo, el DTI u otra variable;
 - "¿Qué te suma y qué te resta?": los puntos de cada variable con gradientes integrados.
 
-Se levanta localmente con `streamlit run app/app.py`.
+Se levanta localmente con `streamlit run app/app.py`. La versión publicada usa una copia de la red escrita solo con numpy (`src/red_numpy.py`, generada por `src/exportar_app.py`), para no instalar PyTorch en el servidor. Da las mismas predicciones: la diferencia máxima en el logit frente a la red de PyTorch es de 9×10⁻⁷.
 
 # 11. Reproducibilidad
 
@@ -639,32 +665,51 @@ python src/lgd_objetivo.py            # variable objetivo de la LGD (Figura 10)
 python src/lgd_modelos.py --demo      # LGD, demostración
 python src/lgd_modelos.py             # experimento completo (~6 min)
 python src/perdida_esperada.py        # Figura 13
+python src/exportar_app.py            # copia de la red sin PyTorch para la aplicación
 streamlit run app/app.py              # aplicación
+```
+
+Para cambiar un hiperparámetro de la red ya elegida sin repetir la búsqueda, `ajustes_hp` lo
+sobreescribe y el modo demo entrena 3 semillas con el 15 % de los datos en unos segundos. Por
+ejemplo, para quitar el dropout:
+
+```
+python src/pd_red.py --demo --etapa semillas --set ajustes_hp.dropout=0.0
 ```
 
 # 12. Uso de inteligencia artificial
 
-Usamos Claude (Anthropic) durante todo el trabajo. El registro completo está en `docs/uso_ia.md`.
-Los prompts principales fueron estos (literales, con […] donde se recortó):
+Usamos Claude (Anthropic) durante todo el trabajo; el registro está en `docs/uso_ia.md`. Hay que
+decirlo con claridad: **nuestros prompts fueron generales** ("vamos por pasos", "terminemos la
+parte 1"). Las decisiones concretas no las pedimos una por una; las propuso la IA dentro de esas
+respuestas, y nosotros las revisamos, las cuestionamos y las comprobamos. Por eso la Tabla 13 no
+lista solo prompts, sino cada decisión importante con el prompt literal que la originó, lo que
+propuso la IA y cómo la verificamos.
 
-**Tabla 13.** Prompts principales y su resultado.
+**Tabla 13.** Decisiones del trabajo: prompt literal que las originó, propuesta de la IA y
+verificación.
 
-| Etapa | Prompt | Qué produjo |
-|---|---|---|
-| Inicio | "ahora vamos con el segundo trabajo de la materia […] vamos a ir paso por paso pero dandome los archivos para hacer un seguimiento en git hub […]" | Explicación del enunciado, estructura del repositorio y plan por pasos |
-| Parte 1 completa | "ha eso me refiero la idea es que el haga la parte dos pero yo ayudarle en el proceso, terminemos por completo la parte 1" | Red neuronal de la PD, búsqueda, 30 semillas, interpretabilidad y su documentación |
-| Parte 2 | "sigamos con la parte dos, dame los archivos del punto dos para pasarselos a lenny" | Variable objetivo de la LGD, modelos, pérdida esperada y su documentación |
-| Reporte | "si por favor" (respuesta a la oferta de armar el blog) | Este reporte, a partir de los documentos de `docs/` |
+| Decisión | Prompt literal | Qué propuso la IA | Cómo la verificamos o qué decidimos |
+|---|---|---|---|
+| Cuántos datos usar | "segun la guia dice anotar con cuantos datos trabajamos eso quiere decir que podemos elegir la cantidad de datos para usar?" | Usar todos los créditos con desenlace conocido, sin muestrear, y reportar los conteos | Contamos 268 530 créditos con desenlace a partir de `loan_status` (`reports/resumen_datos.txt`) |
+| Plan de trabajo por pasos | "ahora vamos con el segundo trabajo de la materia […] vamos a ir paso por paso pero dandome los archivos para hacer un seguimiento en git hub […]" | Dividir el trabajo en pasos con un commit por paso: datos, descriptivo, modelos, app, reporte | Seguimos ese orden; el historial del repositorio lo refleja |
+| Separar las variables posteriores al desembolso | El mismo prompt de inicio | Guardar pagos y recuperaciones en otro archivo, solo para la LGD | Lo explicamos con nuestras palabras: "con respecto a los pagos y recuperaciones hacemos que se guarden los datos en otro archivo para no dañar la base original" |
+| Empezar en septiembre de 2012 | "la idea es yo terminar el proyecto y que el luego suba la parte 2 pero trabajemos con los datos que ya tenemos para hacer la aplicacion" (al construir las particiones) | Cortar donde aparecen las variables de buró, que el descriptivo mostró ausentes antes de esa fecha | Figura 4: faltan en el 83 % de los créditos de agosto de 2012 y en el 1 % de septiembre. Después, al preparar la sustentación, preguntamos "por que iniciaron los septiembre 2012" y corrimos el modelo desde 2007: el AUC en prueba bajó de 0,700 a 0,695 |
+| App con el modelo disponible | "la idea es yo terminar el proyecto y que el luego suba la parte 2 pero trabajemos con los datos que ya tenemos para hacer la aplicacion" | Particiones temporales, regresión logística y una primera app con ese modelo | Probamos la app en local antes de cambiarla a la red |
+| Búsqueda aleatoria, 30 semillas e interpretabilidad | "ha eso me refiero la idea es que el haga la parte dos pero yo ayudarle en el proceso, terminemos por completo la parte 1" | 30 configuraciones aleatorias, 30 semillas, búsqueda de C para la logística, gradientes integrados para la scorecard | Comprobamos que las 30 semillas le ganan a la logística (Tabla 5) y que los gradientes integrados suman el logit (error máximo 0,016) |
+| Definición de la LGD y corte de 2014 | "sigamos con la parte dos, dame los archivos del punto dos para pasarselos a lenny" | Solo castigados, último pago hasta 2014, salida sigmoide con entropía cruzada | Figura 10 (recuperaciones por trimestre); entropía cruzada frente a MSE con la misma arquitectura en el modo demo (RMSE de validación 0,0938 frente a 0,0945) |
+| Reporte | "si por favor" (respuesta a la oferta de armar el blog) | Unir los documentos de `docs/` en este reporte | Revisamos cada cifra contra los archivos de `reports/tablas/` |
+| Preparar la sustentación | "para que sirve parada temprana" y "dropout cual fue el sugerido" | Explicaciones y dónde se ve cada valor en el repositorio | Las usamos para estudiar; el dropout elegido (0,3) está en `reports/tablas/metricas_pd_red.json` |
 
-*Fuente: elaboración propia.*
+*Fuente: elaboración propia a partir del historial de conversación con Claude.*
 
-**Impacto en el resultado.** La IA escribió la mayor parte del código y de los textos, y propuso
-varias decisiones de modelamiento (el corte de 2012, el indicador de "nunca", la cuasi-verosimilitud
-para la LGD). Eso nos permitió llegar a un trabajo más completo de lo que habríamos hecho solos en el
-mismo tiempo. Pero también cometió errores que sonaban correctos (sección 13), y varios solo
-aparecieron al correr el código o al comparar los textos con los archivos de resultados. Lo que
-aprendimos es que todo número de un texto tiene que poder rastrearse a un archivo generado por el
-código, y que cada script hay que probarlo en un proceso nuevo, no solo en el que lo creó.
+**Impacto en el resultado.** La IA escribió la mayor parte del código y de los textos, y propuso casi
+todas las decisiones de modelamiento. Eso nos permitió llegar a un trabajo más completo de lo que
+habríamos hecho solos en el mismo tiempo, pero también cometió errores que sonaban correctos
+(sección 13). La lección más importante para nosotros: los prompts generales dejan las decisiones en
+manos de la IA. En el próximo trabajo vamos a preguntar por cada decisión antes de aceptarla, por
+ejemplo "¿qué alternativas hay para tratar los faltantes y por qué elegirías esta?", y a registrar
+esos prompts a medida que avanzamos.
 
 # 13. Cacería de la alucinación
 
@@ -674,7 +719,7 @@ evidencia sea verificable, cada hallazgo apunta a un archivo o a un comando del 
 
 **Hallazgo 1. Código: una función que no se puede guardar.**
 
-1. *Prompt:* [COMPLETAR con el prompt literal del paso de la regresión logística].
+1. *Prompt:* "la idea es yo terminar el proyecto y que el luego suba la parte 2 pero trabajemos con los datos que ya tenemos para hacer la aplicacion". Con este prompt se construyeron las particiones, la regresión logística y su modelo guardado, que la aplicación necesitaba.
 2. *Respuesta:* el preprocesador usaba `FunctionTransformer` con una función `lambda` para el
    indicador de faltantes.
 3. *Cómo se sospechó:* al guardar el modelo con `joblib` el programa falló.
@@ -697,7 +742,7 @@ evidencia sea verificable, cada hallazgo apunta a un archivo o a un comando del 
 
 **Hallazgo 3. Código desactualizado: un parámetro obsoleto de Streamlit.**
 
-1. *Prompt:* [COMPLETAR con el prompt literal de la aplicación web].
+1. *Prompt:* "como asi no entiendo, es que por la hora no le puedo pedir tal cosa, pero le puedo dejar por mensaje los codigos que el puede hacer para que se hagan los datos, de la parte de el. podemos seguir con la parte de la app?"
 2. *Respuesta:* algunos elementos de la aplicación usaban `use_container_width=True`.
 3. *Cómo se sospechó:* al correr la aplicación con Streamlit 1.66 aparecía un aviso de que el
    parámetro está obsoleto.

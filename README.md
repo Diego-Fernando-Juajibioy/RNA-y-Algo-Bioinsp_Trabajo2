@@ -76,6 +76,7 @@ python src/pd_red.py                        # experimento completo
 python src/pd_red.py --etapa busqueda       # solo la búsqueda de hiperparámetros
 python src/pd_red.py --etapa semillas       # solo las 30 semillas (usa la búsqueda guardada)
 python src/pd_red.py --set max_epocas=30 --set final.n_semillas=10
+python src/pd_red.py --demo --etapa semillas --set ajustes_hp.dropout=0.0   # cambia un hiperparámetro de la red elegida
 ```
 
 Perceptrón multicapa en PyTorch. Búsqueda aleatoria de 30 configuraciones (capas, neuronas,
@@ -119,11 +120,16 @@ cruzada. Guarda `models/lgd_lineal.joblib` y `models/lgd_red.joblib`, las tablas
 streamlit run app/app.py
 ```
 
-Usa el modelo indicado en `config/app.yaml` (por defecto la red, `pd_red.joblib`; se puede
-cambiar a `pd_logistica.joblib`). Se abre en el navegador (http://localhost:8501). La persona
-ingresa sus datos y ve su puntaje, su probabilidad de incumplir, su percentil frente a los
-clientes de entrenamiento, cómo cambia el puntaje si cambia una característica y qué le suma o
-le resta. Los enlaces al reporte y al video se ponen en `config/app.yaml`.
+Usa el modelo indicado en `config/app.yaml`: por defecto `pd_red_app.joblib`, la red de la PD
+copiada a numpy para no necesitar PyTorch (se regenera con `python src/exportar_app.py` después de
+reentrenar). Se puede cambiar a `pd_red.joblib` o `pd_logistica.joblib`. Se abre en el navegador
+(http://localhost:8501). La persona ingresa sus datos y ve su puntaje, su probabilidad de incumplir,
+su percentil frente a los clientes de entrenamiento, cómo cambia el puntaje si cambia una
+característica y qué le suma o le resta. Los enlaces al reporte y al video se ponen en
+`config/app.yaml`.
+
+Publicación en Streamlit Community Cloud: archivo principal `app/app.py` y Python 3.12. Las
+dependencias de la app están en `app/requirements.txt` (sin PyTorch).
 
 ## Reporte (entrada de blog)
 

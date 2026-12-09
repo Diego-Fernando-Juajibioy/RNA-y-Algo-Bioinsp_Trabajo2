@@ -188,8 +188,9 @@ def main():
             st.write("Tus datos son muy parecidos a los de un cliente típico.")
 
     st.divider()
-    st.markdown(f"📄 [Reporte técnico]({CFG['enlace_reporte']}) · 🎬 [Video]({CFG['enlace_video']}) · "
-                f"💻 [Código]({CFG['enlace_repositorio']})")
+    enlaces = [("📄 Reporte técnico", CFG.get("enlace_reporte")), ("🎬 Video", CFG.get("enlace_video")),
+               ("💻 Código", CFG.get("enlace_repositorio"))]
+    st.markdown(" · ".join(f"[{nombre}]({url})" for nombre, url in enlaces if url))
     st.caption("Proyecto académico del curso Redes Neuronales y Algoritmos Bioinspirados (UNAL Medellín, 2026-2). "
                "Datos: Lending Club vía Kaggle (créditos de consumo en EE. UU., 2012–2015). "
                "No es una evaluación real de crédito.")

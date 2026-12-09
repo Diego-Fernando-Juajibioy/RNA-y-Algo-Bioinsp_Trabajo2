@@ -23,3 +23,4 @@ demo:
   n_configuraciones: 3
   n_semillas: 3
   max_epocas: 8
+ajustes_hp: {}

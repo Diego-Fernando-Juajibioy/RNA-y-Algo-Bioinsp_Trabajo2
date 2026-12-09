@@ -255,6 +255,8 @@ aporta poco cuando ya está la tasa de interés (dicen casi lo mismo, ver paso 2
 Comparamos lo que vimos en el descriptivo (cada variable sola, paso 2) con lo que hace la red cuando
 ya tiene todas las variables:
 
+Criterio (sección 7.4 del reporte): se confirma si los puntos de la red van en la dirección de la hipótesis (|ρ de Spearman| ≥ 0,7 en variables ordenadas), la diferencia entre grupos extremos es de al menos 5 puntos y la caída del AUC por permutación supera dos desviaciones estándar. Es débil si la diferencia es menor que 5 puntos.
+
 | # | Hipótesis | Descriptivo | Red neuronal (Figura 9) | Conclusión |
 |---|---|---|---|---|
 | H1 | Peor grado y mayor tasa = más riesgo | Se apoya | Tasa: de +16 puntos (5–10 %) a −9 (18–29 %). Grado: A suma, C a G restan. Segunda variable más importante | **Se confirma** |
@@ -266,7 +268,7 @@ ya tiene todas las variables:
 | H7 | Moras y registros públicos = más riesgo | Débil | Moras: −4 (una) y −8 (dos o más). Registros públicos: casi 0 | Se confirma para moras; **no** para registros públicos |
 | H8 | Arriendo más riesgoso que hipoteca | Débil | Arriendo resta 5 puntos frente a hipoteca | **Se confirma** |
 | H9 | Negocio propio es lo más riesgoso | Se apoya | *small_business* resta 14 puntos, el que más | **Se confirma** |
-| H10 | Más historia crediticia = menos riesgo | Muy débil | De −1 a +5 puntos; aparece más clara que en el descriptivo | Se confirma, débil |
+| H10 | Más historia crediticia = menos riesgo | Muy débil | De −1 a +5 puntos; aparece más clara que en el descriptivo | **Se confirma** |
 | H11 | Más antigüedad laboral = menos riesgo | No se apoya | Sin patrón (sube y baja entre −2,5 y +1) | **No se confirma** |
 | H12 | Ingreso verificado = menos riesgo | Al revés | "No verificado" suma 2 puntos; las demás ~0. Importancia por permutación ≈ 0 | **Se rechaza**; con las demás variables casi no aporta |
 

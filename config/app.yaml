@@ -1,4 +1,4 @@
-modelo: pd_red.joblib
+modelo: pd_red_app.joblib
 enlace_reporte: "https://diego-fernando-juajibioy.github.io/RNA-y-Algo-Bioinsp_Trabajo2/"
-enlace_video: "https://ENLACE-AL-VIDEO"
+enlace_video: ""
 enlace_repositorio: "https://github.com/Diego-Fernando-Juajibioy/RNA-y-Algo-Bioinsp_Trabajo2"
