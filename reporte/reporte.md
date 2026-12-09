@@ -719,7 +719,7 @@ evidencia sea verificable, cada hallazgo apunta a un archivo o a un comando del 
 
 **Hallazgo 1. Código: una función que no se puede guardar.**
 
-1. *Prompt:* "la idea es yo terminar el proyecto y que el luego suba la parte 2 pero trabajemos con los datos que ya tenemos para hacer la aplicacion". Con este prompt se construyeron las particiones, la regresión logística y su modelo guardado, que la aplicación necesitaba.
+1. *Prompt:* "la idea es yo empezar el proyecto y que el luego prosiga la parte 2 pero trabajemos con los datos que ya tenemos para hacer la aplicacion". Con este prompt se construyeron las particiones, la regresión logística y su modelo guardado, que la aplicación necesitaba.
 2. *Respuesta:* el preprocesador usaba `FunctionTransformer` con una función `lambda` para el
    indicador de faltantes.
 3. *Cómo se sospechó:* al guardar el modelo con `joblib` el programa falló.
@@ -742,7 +742,7 @@ evidencia sea verificable, cada hallazgo apunta a un archivo o a un comando del 
 
 **Hallazgo 3. Código desactualizado: un parámetro obsoleto de Streamlit.**
 
-1. *Prompt:* "como asi no entiendo, es que por la hora no le puedo pedir tal cosa, pero le puedo dejar por mensaje los codigos que el puede hacer para que se hagan los datos, de la parte de el. podemos seguir con la parte de la app?"
+1. *Prompt:* "como asi no entiendo, es que por la hora no le puedo pedir tal cosa, pero le puedo dejar por mensaje los codigos. podemos seguir con la parte de la app?"
 2. *Respuesta:* algunos elementos de la aplicación usaban `use_container_width=True`.
 3. *Cómo se sospechó:* al correr la aplicación con Streamlit 1.66 aparecía un aviso de que el
    parámetro está obsoleto.
@@ -753,8 +753,7 @@ evidencia sea verificable, cada hallazgo apunta a un archivo o a un comando del 
 
 **Hallazgo 4. Matemáticas: puntos base de la scorecard desactualizados.**
 
-1. *Prompt:* "ha eso me refiero la idea es que el haga la parte dos pero yo ayudarle en el proceso,
-   terminemos por completo la parte 1".
+1. *Prompt:* "a eso me refiero pero yo ayudarle en el proceso".
 2. *Respuesta:* la IA cambió la logística para probar 5 valores de $C$ (quedó $C = 0{,}01$), pero el
    documento del modelo de referencia seguía diciendo que se ajustó "una sola vez" con $C = 1$ y que
    los puntos base eran 527,3.
@@ -767,7 +766,7 @@ evidencia sea verificable, cada hallazgo apunta a un archivo o a un comando del 
 
 **Hallazgo 5. Datos: una proporción atribuida al conjunto equivocado.**
 
-1. *Prompt:* "sigamos con la parte dos, dame los archivos del punto dos para pasarselos a lenny".
+1. *Prompt:* "sigamos con la parte dos.".
 2. *Respuesta:* "En la base de la LGD, al momento del castigo quedaba expuesto en promedio el 75 % de
    lo desembolsado".
 3. *Cómo se sospechó:* la IA lo detectó al escribir este reporte, comparando con
@@ -780,8 +779,7 @@ evidencia sea verificable, cada hallazgo apunta a un archivo o a un comando del 
 
 **Hallazgo 6. Conceptos: el costo de cómputo de la red mal dimensionado.**
 
-1. *Prompt:* "sigamos con la parte dos, dame los archivos del punto dos para pasarselos a lenny" (y,
-   para el README, el prompt de la Parte 1 del hallazgo 4).
+1. *Prompt:* "sigamos con la parte dos." (y, para el README, el prompt de la Parte 1 del hallazgo 4).
 2. *Respuesta:* que la red de la LGD tomaba "8 000 veces más tiempo" que la regresión lineal, y que el
    experimento completo de la PD tardaba "cerca de una hora".
 3. *Cómo se sospechó:* la IA lo detectó al comparar con los tiempos guardados en `costo_lgd.csv` y en
