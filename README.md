@@ -136,6 +136,7 @@ dependencias de la app están en `app/requirements.txt` (sin PyTorch).
 El reporte está en `reporte/reporte.md` y se publica como `index.html` en GitHub Pages
 (Settings → Pages → Deploy from a branch → `main` / raíz). Para regenerarlo hace falta
 [pandoc](https://pandoc.org/installing.html):
+link: https://diego-fernando-juajibioy.github.io/RNA-y-Algo-Bioinsp_Trabajo2/
 
 ```bash
 pandoc reporte/reporte.md -s --toc --toc-depth=1 --mathjax=https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js -c reporte/estilo.css -o index.html
