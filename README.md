@@ -116,9 +116,14 @@ cruzada. Guarda `models/lgd_lineal.joblib` y `models/lgd_red.joblib`, las tablas
 
 ## Aplicación web
 
+Ingresa al link: https://me-prestas.streamlit.app/
+
+O desde Local con:
+
 ```bash
 streamlit run app/app.py
 ```
+
 
 Usa el modelo indicado en `config/app.yaml`: por defecto `pd_red_app.joblib`, la red de la PD
 copiada a numpy para no necesitar PyTorch (se regenera con `python src/exportar_app.py` después de
