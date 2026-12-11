@@ -5,7 +5,7 @@ date: "Redes Neuronales y Algoritmos Bioinspirados · Universidad Nacional de Co
 lang: es
 ---
 
-**Enlaces:** [Repositorio](https://github.com/Diego-Fernando-Juajibioy/RNA-y-Algo-Bioinsp_Trabajo2)
+**Enlaces:** [Repositorio](https://github.com/Diego-Fernando-Juajibioy/RNA-y-Algo-Bioinsp_Trabajo2) [AppWeb](https://me-prestas.streamlit.app/)
 
 # 1. Introducción
 
@@ -636,7 +636,7 @@ la información: con datos de la solicitud no se puede saber cuánto se va a rec
 
 # 10. Aplicación web
 
-La aplicación **¿Me prestas?** usa la red neuronal de la PD. La persona
+La aplicación **¿Me prestas?** [AppWeb](https://me-prestas.streamlit.app/) usa la red neuronal de la PD. La persona
 ingresa sus datos (monto, plazo, propósito, grado, ingreso, vivienda, DTI, uso del cupo, consultas,
 moras y años de historia crediticia) y obtiene:
 
